@@ -12,8 +12,13 @@ function render (html) {
 */
 function greet () {
   // TODO: Write your code here
+  const name = prompt('What is your actual real life name?')
+  if (!name) {
+    render("<h3>Do you not have a name? It is blank you goose.</h3>")
+    return
+  }
+  render (`<p>Hello, ${name}. Nice to meet you!</p>`)
 }
-
 /* 
   Function 2 — averageNumbers()
   ------------------------------
@@ -35,8 +40,19 @@ function averageNumbers () {
 */
 function timeOfDay () {
   // TODO: Write your code here
+  const h = new Date().getHours()
+  let msg=''
+  if (h<12) {
+    msg='Good morning!'
+  }
+  else if (h<18) {
+    msg='Good afternoon!'
+  }
+  else {
+    msg='Good evening!'
+  }
+  render(`<p>${msg}</p>`)
 }
-
 /* 
   Function 4 — randomBetween()
   -----------------------------
@@ -47,6 +63,19 @@ function timeOfDay () {
 */
 function randomBetween () {
   // TODO: Write your code here
+  const min = parseInt(prompt('Enter a minimum number'))
+  const max = parseInt(prompt('Enter a maximum number'))
+
+  if(isNaN(min) || isNaN(max)) {
+    render('<p>You must enter valid numbers for both minimum and maximum.</p>')
+    return
+  }
+  if (min >= max) {
+    render('<p>The minimum must be less than the maximum.</p>')
+    return
+  }
+  const rndNum = Math.floor(Math.random() * (max - min + 1))
+  render(`<p> Your random number between ${min} and ${max} is: <b><u>${rndNum}</u></b></p>`)
 }
 
 /* 
@@ -65,7 +94,25 @@ document.getElementById('btnAvg').addEventListener('click', averageNumbers)
 document.getElementById('btnTime').addEventListener('click', timeOfDay)
 document.getElementById('btnRandom').addEventListener('click', randomBetween)
 document.getElementById('btnClear').addEventListener('click', clearOutput)
+document.getElementById('btnPageTitle').addEventListener('click', changeTitle)
+document.getElementById('btnColor').addEventListener('click', changeColor)
+document.getElementById('btnBgColor').addEventListener('click', changeBgColor)
+document.getElementById('btnDouble').addEventListener('click', doubleNumber)
 
+function changeTitle() {
+  const newTitle = prompt('Enter a new page title:')
+}
+function changeColor() {
+
+}
+
+function changeBgColor() {
+
+}
+
+function doubleNumber() {
+
+}
 /* 
   ------------------------------------------
   Student Challenge Section 

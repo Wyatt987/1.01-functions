@@ -68,3 +68,36 @@ main {
   color: #fff;
 }
 #btnClear:hover { background-color: #991b1b; }
+
+
+
+
+
+
+#btnPageTitle {
+  background-color: #0c6568;
+  border-color: #00f7ff;
+  color: #fff;
+}
+#btnPageTitle:hover { background-color: #00f7ff; }
+
+#btnColor {
+  background-color: #83057d;
+  border-color: #ff00dd;
+  color: #fff;
+}
+#btnColor:hover { background-color: #ff00dd; }
+
+#btnBgColor {
+  background-color: #6e7504;
+  border-color: #fbff00;
+  color: #fff;
+}
+#btnBgColor:hover { background-color: #fbff00; }
+
+#btnDouble {
+  background-color: #56087a;
+  border-color: #c300ff;
+  color: #fff;
+}
+#btnDouble:hover { background-color: #c300ff; }
