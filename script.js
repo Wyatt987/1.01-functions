@@ -86,6 +86,7 @@ function randomBetween () {
 */
 function clearOutput () {
   // TODO: Write your code here
+  render('<p>Output cleared.</p>')
 }
 
 // ---- Event listeners for the demo buttons ----
@@ -95,23 +96,34 @@ document.getElementById('btnTime').addEventListener('click', timeOfDay)
 document.getElementById('btnRandom').addEventListener('click', randomBetween)
 document.getElementById('btnClear').addEventListener('click', clearOutput)
 document.getElementById('btnPageTitle').addEventListener('click', changeTitle)
-document.getElementById('btnColor').addEventListener('click', changeColor)
+document.getElementById('btnColor').addEventListener('click', changeTextColor)
 document.getElementById('btnBgColor').addEventListener('click', changeBgColor)
 document.getElementById('btnDouble').addEventListener('click', doubleNumber)
+const output = document.getElementById('out')
 
 function changeTitle() {
   const newTitle = prompt('Enter a new page title:')
+  if (newTitle) {
+    document.title = newTitle
+  }
 }
-function changeColor() {
-
+function changeTextColor() {
+  output.style.color = output.style.color === 'red' ? 'green' : output.style.color === 'green' ? 'orange' : 'red'
 }
 
 function changeBgColor() {
-
+  output.classList.remove('bg-light')
+  output.style.backgroundColor = output.style.backgroundColor === 'red' ? 'green' : output.style.backgroundColor === 'green' ? 'orange' : 'red'
 }
 
 function doubleNumber() {
-
+  const num = prompt('Enter a number to double:')
+  const parsedNum = parseFloat(num)
+  if (!isNaN(parsedNum)) {
+    render(`<p>The double of ${parsedNum} is ${parsedNum * 2}.</p>`)
+  } else {
+    render('<p>Please enter a valid number.</p>')
+  }
 }
 /* 
   ------------------------------------------
